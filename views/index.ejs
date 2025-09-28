@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Weather App</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        max-width: 560px;
+        margin: 40px auto;
+      }
+      form {
+        display: flex;
+        gap: 8px;
+      }
+      input[type="text"] {
+        flex: 1;
+        padding: 8px;
+      }
+      button {
+        padding: 8px 12px;
+      }
+      .error {
+        color: #b00020;
+        margin-top: 12px;
+      }
+      .card {
+        margin-top: 16px;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Weather Checker</h1>
+
+    <form action="/weather" method="POST">
+      <input
+        type="text"
+        name="city"
+        placeholder="Enter city (e.g., Sydney)"
+        value="<%= city %>"
+        required
+      />
+      <button type="submit">Check</button>
+    </form>
+
+    <% if (weather) { %>
+    <div class="card">
+      <h2><%= weather.city %></h2>
+      <p><strong><%= weather.temp %>°C</strong> — <%= weather.desc %></p>
+    </div>
+    <% } %> <% if (error) { %>
+    <p class="error"><%= error %></p>
+    <% } %>
+  </body>
+</html>
